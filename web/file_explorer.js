@@ -572,6 +572,8 @@ class FileExplorerExtension {
     }
 }
 
+const FOLDER_SVG = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>`;
+
 const ext = new FileExplorerExtension();
 app.registerExtension({
     name: "ComfyUI.FileExplorer",
@@ -584,5 +586,15 @@ app.registerExtension({
     ],
     async setup() {
         await ext.init();
+        // Replace iconify icon with inline SVG so it always renders
+        const replaceIcon = () => {
+            const btn = document.querySelector('button[aria-label="File Explorer"]');
+            if (btn) {
+                btn.innerHTML = FOLDER_SVG;
+                return;
+            }
+            requestAnimationFrame(replaceIcon);
+        };
+        requestAnimationFrame(replaceIcon);
     },
 });
