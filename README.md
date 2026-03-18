@@ -2,6 +2,8 @@
 
 A web-based file explorer custom node for ComfyUI. Browse, upload, copy, move, rename and delete files and folders directly from the browser — no Samba or docker cp needed.
 
+![Explorer Preview](images/explorer-preview.png)
+
 ## Features
 
 - Browse the entire ComfyUI directory from the browser
@@ -38,6 +40,8 @@ sudo docker restart your-container
 ## Usage
 
 Click the **folder icon** in the top action bar to open the File Explorer panel.
+
+![Button in action bar](images/button-preview.png)
 
 ### API Routes
 
